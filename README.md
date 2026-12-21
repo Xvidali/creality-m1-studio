@@ -2,7 +2,7 @@
 
 🌍 English · [Español](README.es.md)
 
-A free web app for planning filament spools with the **Creality M1** extruder and the **Creality R1** shredder. It works out how much virgin material, regrind and colourant to put in the hopper to get the colour and weight you want, and gives you the settings to print with that filament.
+A free web app, built with the help of Claude (AI), for planning filament spools with the **Creality M1** extruder and the **Creality R1** shredder. It works out how much virgin material, regrind and colourant to put in the hopper to get the colour and weight you want, and gives you the settings to print with that filament.
 
 **Open the app:** https://xvidali.github.io/creality-m1-studio/
 
@@ -75,4 +75,4 @@ Results are estimates and have not yet been checked against real extrusions. Alw
 
 ## Author
 
-Xavier Vidal Iruela
+Xavier Vidal Iruela. I came up with the idea, decided what it should calculate and tested it; most of the code was written with Claude (AI). I'm not a professional developer, but I'll keep maintaining and improving it.

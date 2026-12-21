@@ -2,7 +2,7 @@
 
 🌍 [Read in English](README.md)
 
-App web para preparar bobinas de filamento con la extrusora **Creality M1** y la trituradora **Creality R1**. Calcula cuánto material virgen, reciclado y colorante hay que poner en la tolva para conseguir el color y el peso que quieres, y te da los ajustes para imprimir con ese filamento.
+App web gratuita, hecha con ayuda de Claude (IA), para preparar bobinas de filamento con la extrusora **Creality M1** y la trituradora **Creality R1**. Calcula cuánto material virgen, reciclado y colorante hay que poner en la tolva para conseguir el color y el peso que quieres, y te da los ajustes para imprimir con ese filamento.
 
 **Usar la app:** https://xvidali.github.io/creality-m1-studio/
 
@@ -61,4 +61,4 @@ Los resultados son estimaciones orientativas. Haz siempre una prueba pequeña an
 
 ## Autor
 
-Xavier Vidal Iruela
+Xavier Vidal Iruela. La idea, qué debía calcular y las pruebas son mías; la mayor parte del código se escribió con Claude (IA). No soy programador profesional, pero seguiré manteniéndola y mejorándola.
