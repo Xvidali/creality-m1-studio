@@ -2011,6 +2011,82 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
     };
 
+    // Traducciones de materiales, aditivos y boquillas (el texto base en castellano está en MATERIALS y ADITIVOS)
+    const EXTRA_I18N = {
+      en: {
+        mat: { 'PLA': 'PLA Standard', 'PLA-CF': 'PLA-CF Carbon', 'PETG': 'PETG Tough', 'ABS': 'ABS Technical', 'TPU': 'TPU Flexible 95A' },
+        add: {
+          none:    { name: 'No Special Additive', nozzle: 'Brass / Copper ≥ 0.4 mm', tip: 'Conventional extrusion with no abrasive agents or organic biomass.' },
+          coffee:  { name: '☕ Dehydrated Ground Coffee (Coffee Bio-Composite)', nozzle: 'Brass / Copper ≥ 0.5 mm - 0.6 mm', tip: 'Coffee grounds fully oven-dried at 80°C (<1% moisture) and sieved below 150 microns. Gives off a roasted coffee aroma during extrusion and printing, with a speckled matte earthy finish.' },
+          flowers: { name: '🌸 Powdered Flowers / Sieved Petals (Bio-Floral)', nozzle: 'Brass / Copper ≥ 0.5 mm', tip: 'Dried lavender, rose or chamomile petals ground and passed through a 120-micron sieve. Adds a faint botanical scent and unique pastel floral specks.' },
+          cf:      { name: 'Milled Carbon Fibre (Milled CF)', nozzle: 'Hardened Steel ≥ 0.6 mm (Mandatory)', tip: 'Carbon microfibres increase stiffness but wear the M1 barrel quickly. Always use a hardened steel nozzle on the 3D printer to avoid clogs.' },
+          wood:    { name: 'Organic Wood Flour (Pine)', nozzle: 'Brass / Hardened ≥ 0.6 mm', tip: 'Dry at 70°C before pouring into the hopper. Keep the M1 barrel below 200°C to avoid pyrolysis of the plant cellulose.' },
+          glow:    { name: 'Strontium Glow-in-the-Dark Powder', nozzle: 'Hardened Steel / Ruby ≥ 0.5 mm', tip: 'Strontium aluminate microcrystals are very abrasive. Purge the M1 with 200 g of neutral virgin pellets after the run.' },
+          glitter: { name: 'Pearl Glitter / Mica Flakes', nozzle: 'Standard Brass ≥ 0.4 mm', tip: 'Synthetic mica particles. They do not damage the screw and give a silky shine that hides print layers.' },
+          foam:    { name: 'Active Foaming Agent', nozzle: 'Standard Brass 0.4 mm', tip: 'The gas expands after leaving the M1 nozzle, reducing spool weight by up to 35% per cubic metre without losing volume.' }
+        },
+        quick: { cf: '≥ 0.6 mm Hardened Steel', bio: '≥ 0.5 - 0.6 mm (Brass/Hardened)', glow: '≥ 0.5 mm Steel / Ruby', std: '≥ 0.4 mm Standard (Brass)' }
+      },
+      ca: {
+        mat: { 'PLA': 'PLA Estàndard', 'PLA-CF': 'PLA-CF Carboni', 'PETG': 'PETG Resistent', 'ABS': 'ABS Tècnic', 'TPU': 'TPU Flexible 95A' },
+        add: {
+          none:    { name: 'Sense Additiu Especial', nozzle: 'Llautó / Coure ≥ 0.4 mm', tip: 'Extrusió convencional sense agents abrasius ni biomassa orgànica.' },
+          coffee:  { name: '☕ Cafè Mòlt Deshidratat (Coffee Bio-Composite)', nozzle: 'Llautó / Coure ≥ 0.5 mm - 0.6 mm', tip: 'Pòsits de cafè deshidratats al forn a 80°C (<1% d\'humitat) i tamisats a <150 micres. Desprèn aroma de cafè torrat durant l\'extrusió i la impressió, amb un acabat mat terrós clapejat.' },
+          flowers: { name: '🌸 Flors en Pols / Pètals Tamisats (Bio-Floral)', nozzle: 'Llautó / Coure ≥ 0.5 mm', tip: 'Pètals secs de lavanda, rosa o camamilla triturats i passats per un tamís de 120 micres. Aporta una lleugera aroma botànica i clapes florals de to pastís.' },
+          cf:      { name: 'Fibra de Carboni Tallada (Milled CF)', nozzle: 'Acer Endurit ≥ 0.6 mm (Obligatori)', tip: 'Les microfibres de carboni augmenten la rigidesa però desgasten ràpidament el canó de la M1. Feu servir sempre broquet d\'acer endurit a la impressora 3D per evitar embussos.' },
+          wood:    { name: 'Farina de Fusta Orgànica (Pi)', nozzle: 'Llautó / Endurit ≥ 0.6 mm', tip: 'Assecar a 70°C abans d\'abocar-la a la tremuja. Mantenir el canó de la M1 per sota de 200°C per evitar la piròlisi de la cel·lulosa.' },
+          glow:    { name: 'Pols Fosforescent d\'Estronci', nozzle: 'Acer Endurit / Robí ≥ 0.5 mm', tip: 'Els microcristalls d\'aluminat d\'estronci són molt abrasius. Es recomana purgar la M1 amb 200 g de verge neutre en acabar la tirada.' },
+          glitter: { name: 'Purpurina Perlada / Flocs de Mica', nozzle: 'Llautó Estàndard ≥ 0.4 mm', tip: 'Partícules de mica sintètica. No fan malbé el cargol i donen una brillantor sedosa que dissimula les capes.' },
+          foam:    { name: 'Agent Escumant Actiu', nozzle: 'Llautó Estàndard 0.4 mm', tip: 'El gas s\'expandeix en sortir del broquet de la M1 i redueix el pes de la bobina fins a un 35% per metre cúbic sense perdre volum.' }
+        },
+        quick: { cf: '≥ 0.6 mm Acer Endurit', bio: '≥ 0.5 - 0.6 mm (Llautó/Endurit)', glow: '≥ 0.5 mm Acer / Robí', std: '≥ 0.4 mm Estàndard (Llautó)' }
+      },
+      fr: {
+        mat: { 'PLA': 'PLA Standard', 'PLA-CF': 'PLA-CF Carbone', 'PETG': 'PETG Résistant', 'ABS': 'ABS Technique', 'TPU': 'TPU Flexible 95A' },
+        add: {
+          none:    { name: 'Sans Additif Spécial', nozzle: 'Laiton / Cuivre ≥ 0.4 mm', tip: 'Extrusion classique sans agents abrasifs ni biomasse organique.' },
+          coffee:  { name: '☕ Café Moulu Déshydraté (Coffee Bio-Composite)', nozzle: 'Laiton / Cuivre ≥ 0.5 mm - 0.6 mm', tip: 'Marc de café séché au four à 80°C (<1 % d\'humidité) et tamisé sous 150 microns. Dégage un arôme de café torréfié à l\'extrusion et à l\'impression, avec une finition mate terreuse mouchetée.' },
+          flowers: { name: '🌸 Fleurs en Poudre / Pétales Tamisés (Bio-Floral)', nozzle: 'Laiton / Cuivre ≥ 0.5 mm', tip: 'Pétales séchés de lavande, rose ou camomille broyés et passés au tamis de 120 microns. Ajoute un léger parfum botanique et des mouchetures florales pastel.' },
+          cf:      { name: 'Fibre de Carbone Broyée (Milled CF)', nozzle: 'Acier Trempé ≥ 0.6 mm (Obligatoire)', tip: 'Les microfibres de carbone augmentent la rigidité mais usent vite le fourreau de la M1. Utilisez toujours une buse en acier trempé sur l\'imprimante 3D pour éviter les bouchages.' },
+          wood:    { name: 'Farine de Bois Organique (Pin)', nozzle: 'Laiton / Trempé ≥ 0.6 mm', tip: 'Sécher à 70°C avant de verser dans la trémie. Garder le fourreau de la M1 sous 200°C pour éviter la pyrolyse de la cellulose.' },
+          glow:    { name: 'Poudre Phosphorescente au Strontium', nozzle: 'Acier Trempé / Rubis ≥ 0.5 mm', tip: 'Les microcristaux d\'aluminate de strontium sont très abrasifs. Purgez la M1 avec 200 g de granulés vierges neutres en fin de production.' },
+          glitter: { name: 'Paillettes Nacrées / Flocons de Mica', nozzle: 'Laiton Standard ≥ 0.4 mm', tip: 'Particules de mica synthétique. Elles n\'abîment pas la vis et donnent un éclat soyeux qui masque les couches.' },
+          foam:    { name: 'Agent Moussant Actif', nozzle: 'Laiton Standard 0.4 mm', tip: 'Le gaz se dilate à la sortie de la buse de la M1 et réduit le poids de la bobine jusqu\'à 35 % par mètre cube sans perte de volume.' }
+        },
+        quick: { cf: '≥ 0.6 mm Acier Trempé', bio: '≥ 0.5 - 0.6 mm (Laiton/Trempé)', glow: '≥ 0.5 mm Acier / Rubis', std: '≥ 0.4 mm Standard (Laiton)' }
+      },
+      de: {
+        mat: { 'PLA': 'PLA Standard', 'PLA-CF': 'PLA-CF Carbon', 'PETG': 'PETG Robust', 'ABS': 'ABS Technisch', 'TPU': 'TPU Flexibel 95A' },
+        add: {
+          none:    { name: 'Kein Spezialadditiv', nozzle: 'Messing / Kupfer ≥ 0.4 mm', tip: 'Konventionelle Extrusion ohne abrasive Stoffe oder organische Biomasse.' },
+          coffee:  { name: '☕ Getrockneter Kaffeesatz (Coffee Bio-Composite)', nozzle: 'Messing / Kupfer ≥ 0.5 mm - 0.6 mm', tip: 'Kaffeesatz im Ofen bei 80°C getrocknet (<1 % Feuchte) und unter 150 Mikron gesiebt. Duftet beim Extrudieren und Drucken nach geröstetem Kaffee, mit gesprenkeltem, mattem, erdigem Finish.' },
+          flowers: { name: '🌸 Blütenpulver / Gesiebte Blütenblätter (Bio-Floral)', nozzle: 'Messing / Kupfer ≥ 0.5 mm', tip: 'Getrocknete Lavendel-, Rosen- oder Kamillenblüten, gemahlen und durch ein 120-Mikron-Sieb gegeben. Sorgt für leichten Pflanzenduft und pastellfarbene Blütensprenkel.' },
+          cf:      { name: 'Gemahlene Kohlefaser (Milled CF)', nozzle: 'Gehärteter Stahl ≥ 0.6 mm (Pflicht)', tip: 'Kohlefasern erhöhen die Steifigkeit, verschleißen aber den Zylinder der M1 schnell. Am 3D-Drucker immer eine gehärtete Stahldüse verwenden, um Verstopfungen zu vermeiden.' },
+          wood:    { name: 'Organisches Holzmehl (Kiefer)', nozzle: 'Messing / Gehärtet ≥ 0.6 mm', tip: 'Vor dem Einfüllen bei 70°C trocknen. Den Zylinder der M1 unter 200°C halten, um Pyrolyse der Zellulose zu vermeiden.' },
+          glow:    { name: 'Nachleuchtendes Strontiumpulver', nozzle: 'Gehärteter Stahl / Rubin ≥ 0.5 mm', tip: 'Strontiumaluminat-Mikrokristalle sind sehr abrasiv. Nach dem Lauf die M1 mit 200 g neutralem Neugranulat spülen.' },
+          glitter: { name: 'Perlglitzer / Glimmerflocken', nozzle: 'Standard-Messing ≥ 0.4 mm', tip: 'Synthetische Glimmerpartikel. Sie schädigen die Schnecke nicht und geben einen seidigen Glanz, der Druckschichten kaschiert.' },
+          foam:    { name: 'Aktives Treibmittel', nozzle: 'Standard-Messing 0.4 mm', tip: 'Das Gas dehnt sich nach der Düse der M1 aus und senkt das Spulengewicht um bis zu 35 % pro Kubikmeter ohne Volumenverlust.' }
+        },
+        quick: { cf: '≥ 0.6 mm Gehärteter Stahl', bio: '≥ 0.5 - 0.6 mm (Messing/Gehärtet)', glow: '≥ 0.5 mm Stahl / Rubin', std: '≥ 0.4 mm Standard (Messing)' }
+      }
+    };
+    const ES_QUICK = { cf: '≥ 0.6 mm Acero Endurecido', bio: '≥ 0.5 - 0.6 mm (Latón/Endurecido)', glow: '≥ 0.5 mm Acero / Rubí', std: '≥ 0.4 mm Estándar (Latón)' };
+    function langNow() { return (typeof currentLang !== 'undefined' && currentLang) ? currentLang : 'es'; }
+    function matName(key) {
+      const t = EXTRA_I18N[langNow()];
+      return (t && t.mat[key]) || (MATERIALS[key] || MATERIALS['PLA']).name;
+    }
+    function addText(key) {
+      const base = ADITIVOS[key] || ADITIVOS['none'];
+      const t = EXTRA_I18N[langNow()];
+      const tr = t && t.add[key];
+      return { name: (tr && tr.name) || base.name, nozzle: (tr && tr.nozzle) || base.nozzle, tip: (tr && tr.tip) || base.tip };
+    }
+    function quickNozzle(kind) {
+      const t = EXTRA_I18N[langNow()];
+      return (t && t.quick[kind]) || ES_QUICK[kind];
+    }
+
     let timerInterval = null;
     let timerRemainingSecs = 0;
     let timerTotalSecs = 0;
@@ -2350,11 +2426,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       else if (addKey === 'glitter') localizedWear = dict.wearLevels.lowMica;
       else if (addKey === 'foam') localizedWear = dict.wearLevels.lowThermal;
 
-      document.getElementById('additiveNameTitle').innerText = addSpec.name;
+      document.getElementById('additiveNameTitle').innerText = addText(addKey).name;
       document.getElementById('additiveWeightDisp').innerText = `${additiveWeight.toFixed(1)} g`;
-      document.getElementById('nozzleReqDisp').innerText = addSpec.nozzle;
+      document.getElementById('nozzleReqDisp').innerText = addText(addKey).nozzle;
       document.getElementById('wearDisp').innerText = localizedWear;
-      document.getElementById('additiveTip').innerText = addSpec.tip;
+      document.getElementById('additiveTip').innerText = addText(addKey).tip;
 
       const tolerance = 0.05 + (0.05 * (recyclePct / 100));
       const minDia = (1.75 - tolerance).toFixed(2);
@@ -2397,16 +2473,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       const quickNozzleEl = document.getElementById('bambuQuickNozzle');
       if (quickNozzleEl) {
         if (addKey === 'cf') {
-          quickNozzleEl.innerText = '≥ 0.6 mm Acero Endurecido';
+          quickNozzleEl.innerText = quickNozzle('cf');
           quickNozzleEl.style.color = '#ff5722';
         } else if (addSpec.isBio || addKey === 'wood') {
-          quickNozzleEl.innerText = '≥ 0.5 - 0.6 mm (Latón/Endurecido)';
+          quickNozzleEl.innerText = quickNozzle('bio');
           quickNozzleEl.style.color = 'var(--accent-amber)';
         } else if (addKey === 'glow') {
-          quickNozzleEl.innerText = '≥ 0.5 mm Acero / Rubí';
+          quickNozzleEl.innerText = quickNozzle('glow');
           quickNozzleEl.style.color = '#ff5722';
         } else {
-          quickNozzleEl.innerText = '≥ 0.4 mm Estándar (Latón)';
+          quickNozzleEl.innerText = quickNozzle('std');
           quickNozzleEl.style.color = 'var(--accent-green)';
         }
       }
@@ -2421,7 +2497,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
 
       const slicerJson = {
-        "filament_name": `Creality M1 ${addSpec.isBio ? 'Bio-Composite ' + addSpec.name : mat.name} [${recyclePct}% R1]`,
+        "filament_name": `Creality M1 ${addSpec.isBio ? 'Bio-Composite ' + addText(addKey).name : matName(matKey)} [${recyclePct}% R1]`,
         "polymer_type": addSpec.isBio ? 'PLA-Bio-Organic' : matKey.split('-')[0],
         "density_g_cm3": addSpec.isBio ? (mat.density * 0.96).toFixed(2) : mat.density,
         "flow_ratio": parseFloat(avgFlow),
@@ -2729,7 +2805,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       const recycle = document.getElementById('recyclePct').value;
       const flow = document.getElementById('flowRatioDisp').innerText.split(' ')[0] || '0.98';
       const targetHex = document.getElementById('targetPicker').value;
-      const name = document.getElementById('recipeName').value.trim() || mat.name;
+      const name = document.getElementById('recipeName').value.trim() || matName(matKey);
       const m1ExtrusionTemp = addSpec.isBio ? Math.min(addSpec.maxTempM1, mat.baseM1Temp - 5) : (mat.baseM1Temp - Math.round(recycle * 0.08));
 
       const nozzleWord = currentLang === 'en' ? 'Nozzle' : (currentLang === 'fr' ? 'Buse' : (currentLang === 'de' ? 'Düse' : (currentLang === 'ca' ? 'Broquet' : 'Boquilla')));
@@ -2761,7 +2837,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             ? "ORGANISCHES BIO-KOMPOSIT"
             : (currentLang === 'ca' ? "BIO-COMPOST ORGÀNIC" : "BIO-COMPOSITE ORGÁNICO")));
 
-      document.getElementById('lblMaterial').innerText = addSpec.isBio ? organicBioText : mat.name.toUpperCase();
+      document.getElementById('lblMaterial').innerText = addSpec.isBio ? organicBioText : matName(matKey).toUpperCase();
       document.getElementById('lblRecipeName').innerText = name;
       document.getElementById('lblRecycleTag').innerText = addSpec.isBio ? bioLabel : recycleLabel;
       document.getElementById('lblWeight').innerText = `${weight} g`;
@@ -2775,7 +2851,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       const qrPayload = [
         name,
         `${addSpec.isBio ? 'PLA-Bio' : matKey} ${weight}g`,
-        addKey !== 'none' ? `${addSpec.name} ${document.getElementById('additivePct').value}%` : `R1 ${recycle}%`,
+        addKey !== 'none' ? `${addText(addKey).name} ${document.getElementById('additivePct').value}%` : `R1 ${recycle}%`,
         `M1 ${m1ExtrusionTemp}C`,
         `Flow ${flow}`,
         `Print ${fdmPrintTemp}`,

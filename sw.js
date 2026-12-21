@@ -1,6 +1,6 @@
 // Service worker: permite usar la app sin conexión en el taller.
 // Sube el número de versión cada vez que cambies index.html.
-const CACHE = 'm1r1-studio-v4';
+const CACHE = 'm1r1-studio-v5';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png',
   './fonts/barlow-latin-400-normal.woff2', './fonts/barlow-latin-500-normal.woff2', './fonts/barlow-latin-600-normal.woff2',
   './fonts/barlow-condensed-latin-500-normal.woff2', './fonts/barlow-condensed-latin-600-normal.woff2', './fonts/barlow-condensed-latin-700-normal.woff2'];

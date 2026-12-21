@@ -1,62 +1,78 @@
 # Creality M1 & R1 Master Studio Pro
 
-App web para preparar bobinas de filamento con la extrusora **Creality M1** y la trituradora **Creality R1**. Calcula cuánto material virgen, reciclado y colorante hay que poner en la tolva para conseguir el color y el peso que quieres, y te da los ajustes para imprimir con ese filamento.
+🌍 English · [Español](README.es.md)
 
-**Usar la app:** https://xvidali.github.io/creality-m1-studio/
+A free web app for planning filament spools with the **Creality M1** extruder and the **Creality R1** shredder. It works out how much virgin material, regrind and colourant to put in the hopper to get the colour and weight you want, and gives you the settings to print with that filament.
 
-Funciona en el navegador del ordenador o del móvil, se puede instalar como app y sigue funcionando sin conexión a internet.
+**Open the app:** https://xvidali.github.io/creality-m1-studio/
 
-![Captura de la app](docs/captura.png)
+It runs in the browser on your computer or phone, can be installed as an app and keeps working offline.
 
-## Qué hace
+**Available in 5 languages:** English, Español, Català, Français and Deutsch. Switch from the menu in the top-right corner.
 
-### Mezcla y color
-- Eliges el polímero (PLA, PLA-CF, PETG, ABS o TPU), el peso de la bobina, la purga y el porcentaje de material triturado con la R1.
-- Indica los gramos exactos de **pellets vírgenes**, **triturado R1** y **masterbatch** (colorante).
-- Reparte el colorante en cian, magenta, amarillo, negro y blanco para llegar al color elegido, y descuenta el color que ya aportan los restos reciclados.
-- Una barra muestra la proporción de cada material en la tolva, y la app toma el color de la bobina que estás preparando.
-- Avisa si el color de los restos es demasiado fuerte para conseguir el color deseado.
+![Blending and colour tab](docs/en/1-mix-and-colour.png)
 
-### Simulador de tolerancia
-- Estima el rango de diámetro del filamento según el porcentaje de reciclado.
-- Recomienda el **flow ratio** para Bambu Studio, OrcaSlicer o PrusaSlicer, junto con la temperatura de boquilla y cama y el tipo de boquilla.
-- Copia los valores o un perfil completo del filamento con un clic.
+## What it does
 
-### Compuestos especiales
-- Calcula cuánto aditivo añadir: café, flores, madera, fibra de carbono, polvo fosforescente, purpurina o espumante.
-- Indica la boquilla necesaria y el desgaste que provoca en el husillo de la M1.
+### Blending and colour
+- Choose the polymer (PLA, PLA-CF, PETG, ABS or TPU), the spool weight, the purge amount and the percentage of R1 regrind.
+- Get the exact grams of **virgin pellets**, **R1 regrind** and **masterbatch** (colourant).
+- The colourant is split into cyan, magenta, yellow, black and white to reach your target colour, taking into account the colour already in the recycled scrap.
+- A bar shows how much of each material goes into the hopper, and the app takes on the colour of the spool you are making.
+- Warns you when the scrap colour is too strong to reach the target colour.
 
-### Producción y costes
-- Estima la duración de la extrusión y la hora de finalización.
-- Incluye un temporizador con aviso sonoro.
-- Calcula el coste de cada bobina y el ahorro frente a comprarla hecha.
+### Tolerance simulator
+- Estimates the filament diameter range based on the percentage of regrind.
+- Suggests a **flow ratio** for Bambu Studio, OrcaSlicer or PrusaSlicer, plus nozzle and bed temperatures and the nozzle type.
+- Copy the values, or a full filament profile, with one click.
 
-### Recetas y etiquetas
-- Guarda tus mezclas como recetas, para cargarlas de nuevo, exportarlas o importarlas en JSON.
-- Genera una **etiqueta imprimible** para la bobina con un **código QR** que se lee con el móvil y contiene el material, la temperatura, el flow ratio y el lote.
+![Tolerance simulator](docs/en/2-simulator.png)
 
-## Otras características
-- Disponible en español, catalán, inglés, francés y alemán.
-- Modo claro y modo oscuro.
-- Se instala como app (PWA) y funciona sin conexión.
-- No necesita registro: las recetas y los ajustes se guardan solo en tu navegador.
+### Exotic compounds
+- Calculates how much additive to add: coffee, flowers, wood, carbon fibre, glow-in-the-dark powder, glitter or foaming agent.
+- Shows the nozzle you need and how much wear it causes on the M1 screw.
 
-## Archivos
+![Exotic compounds](docs/en/3-exotics.png)
 
-| Archivo | Para qué sirve |
+### Production and costs
+- Estimates extrusion time and finish time.
+- Includes a countdown timer with a sound alarm.
+- Calculates the cost of each spool and how much you save compared with buying it.
+
+![Production and costs](docs/en/4-production.png)
+
+### Recipes and labels
+- Save your blends as recipes, load them again, and export or import them as JSON.
+- Create a **printable spool label** with a **QR code** your phone can scan. It holds the material, temperature, flow ratio and batch.
+
+![Spool label with QR code](docs/en/5-label-qr.png)
+
+## Other features
+- Light and dark mode.
+- Installable as an app (PWA) and works offline.
+- No sign-up: recipes and settings are stored only in your browser.
+
+## Files
+
+| File | What it is for |
 |---|---|
-| `index.html` | La app completa: diseño, cálculos y textos |
-| `sw.js` | Permite usar la app sin conexión |
-| `manifest.json` | Datos para instalarla como app |
-| `fonts/` | Tipografía Barlow (licencia SIL Open Font License) |
-| `icon-192.png`, `icon-512.png` | Iconos de la app |
+| `index.html` | The whole app: design, calculations and texts |
+| `sw.js` | Lets the app work offline |
+| `manifest.json` | Details needed to install it as an app |
+| `fonts/` | Barlow typeface (SIL Open Font License) |
+| `icon-192.png`, `icon-512.png` | App icons |
+| `docs/` | Screenshots for this page |
 
-El código QR se genera con [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) de Kazuhiko Arase (licencia MIT), incluido dentro de `index.html`.
+QR codes are generated with [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) by Kazuhiko Arase (MIT licence), bundled inside `index.html`.
 
-## Aviso
+## Feedback
 
-Los resultados son estimaciones orientativas. Haz siempre una prueba pequeña antes de extruir una bobina completa, sobre todo con aditivos o con mucho material reciclado.
+Suggestions for changes or new features are very welcome. If you find a bug or a result that doesn't add up, please [open an issue](https://github.com/Xvidali/creality-m1-studio/issues) and I'll fix it.
 
-## Autor
+## Disclaimer
+
+Results are estimates and have not yet been checked against real extrusions. Always run a small test before extruding a full spool, especially with additives or a high share of recycled material.
+
+## Author
 
 Xavier Vidal Iruela
